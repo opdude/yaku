@@ -15,7 +15,7 @@ jobs:
     needs: release-windows
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0  # GoReleaser needs full history for changelog
@@ -33,12 +33,12 @@ jobs:
             libgtk-3-dev libwebkit2gtk-4.1-dev
 
       - name: Install Task
-        uses: arduino/setup-task@v2
+        uses: arduino/setup-task@v3
         with:
           version: 3.x
 
       - name: Download Windows exe artifact
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: yaku.exe
           path: bin/
@@ -61,7 +61,7 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
 
